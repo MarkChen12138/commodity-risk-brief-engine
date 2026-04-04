@@ -1,0 +1,80 @@
+{
+  "schema_version": "source_catalog.v1",
+  "topic_id": "hormuz_strait",
+  "as_of_date": "2026-03-28",
+  "generated_at": "2026-03-28T12:00:00Z",
+  "polymarket": [
+    {
+      "source": "polymarket",
+      "slug": "will-ships-transit-the-strait-of-hormuz-on-any-day-in-march",
+      "title": "Direct transit distribution",
+      "tier": "tier_1_direct_current",
+      "role": "direct_traffic_distribution",
+      "markets": [
+        {
+          "market_ref": "1",
+          "label": "Below 10 ships",
+          "prob_yes": 0.2
+        },
+        {
+          "market_ref": "2",
+          "label": "10 to 20 ships",
+          "prob_yes": 0.6
+        },
+        {
+          "market_ref": "3",
+          "label": "Above 20 ships",
+          "prob_yes": 0.2
+        }
+      ],
+      "fetch_error": null
+    }
+  ],
+  "kalshi": [
+    {
+      "source": "kalshi",
+      "event_ticker": "KXWTI-26MAR31",
+      "title": "WTI thresholds",
+      "tier": "tier_2_commodity_proxy",
+      "role": "wti_thresholds",
+      "markets": [
+        {
+          "market_ref": "A",
+          "label": "Below 65",
+          "prob_yes": 0.25
+        },
+        {
+          "market_ref": "B",
+          "label": "Above 75",
+          "prob_yes": 0.35
+        }
+      ],
+      "fetch_error": null
+    }
+  ],
+  "gdelt": [
+    {
+      "source": "gdelt",
+      "id": "hormuz_core",
+      "role": "core_topic_news",
+      "query": "\"Hormuz Strait\"",
+      "article_count": 2,
+      "articles": [
+        {
+          "title": "Shipping risk rises",
+          "url": "https://example.com/a",
+          "domain": "example.com",
+          "seendate": "20260328T100000Z"
+        },
+        {
+          "title": "Oil traders watch Hormuz",
+          "url": "https://example.com/b",
+          "domain": "example.com",
+          "seendate": "20260328T110000Z"
+        }
+      ],
+      "fetch_error": null
+    }
+  ],
+  "google_news": []
+}

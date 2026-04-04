@@ -1,0 +1,13 @@
+pandas
+numpy
+requests
+PyYAML
+yfinance
+jinja2
+matplotlib
+plotly
+playwright
+python-dateutil
+pytest
+jsonschema
+

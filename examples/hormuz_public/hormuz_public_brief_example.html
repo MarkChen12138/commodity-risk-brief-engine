@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hormuz Strait Risk Brief</title>
+  <style>
+    @page { size: Letter; margin: 0.5in; }
+    :root {
+      --bg: #f4f1ea;
+      --paper: #ffffff;
+      --ink: #1a1a1a;
+      --muted: #5c5c5c;
+      --line: #d6d0c7;
+      --accent: #7c3f2a;
+      --accent-soft: #f3e6df;
+      --good: #2e7d32;
+      --warn: #c62828;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    .page {
+      width: 8.5in;
+      min-height: 11in;
+      margin: 0 auto 18px;
+      background: var(--paper);
+      padding: 0.5in;
+      border: 1px solid var(--line);
+      page-break-after: always;
+    }
+    .page:last-child { page-break-after: auto; }
+    h1, h2, h3 { margin: 0 0 10px; }
+    h1 { font-size: 32px; }
+    h2 { font-size: 22px; }
+    h3 { font-size: 16px; }
+    p, li, td, th { font-family: Arial, sans-serif; font-size: 13px; line-height: 1.5; }
+    .kicker { text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); font-family: Arial, sans-serif; font-size: 11px; }
+    .subtitle { color: var(--muted); font-family: Arial, sans-serif; margin-bottom: 18px; }
+    .metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 18px 0 24px;
+    }
+    .metric {
+      padding: 14px;
+      border: 1px solid var(--line);
+      background: var(--accent-soft);
+    }
+    .metric-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+    .metric-value { display: block; font-size: 28px; margin-top: 8px; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .panel {
+      border: 1px solid var(--line);
+      padding: 14px;
+      background: #fbfaf8;
+    }
+    .note { color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { border-bottom: 1px solid var(--line); text-align: left; padding: 8px 6px; vertical-align: top; }
+    .pill {
+      display: inline-block;
+      padding: 4px 8px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .up { color: var(--warn); }
+    .down { color: var(--good); }
+  </style>
+</head>
+<body>
+  <section class="page">
+    <div class="kicker">Commodity Risk Brief Engine</div>
+    <h1>HORMUZ STRAIT RISK BRIEF</h1>
+    <div class="subtitle">Market vs Public Signals</div>
+    <p>This public build uses only public markets, public news, public social signals, and public oil proxies. It does not include any private user layer.</p>
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-label">P(Normal Transit | next 7 days)</div>
+        <span class="metric-value">50.0%</span>
+      </div>
+      <div class="metric">
+        <div class="metric-label">24h Market Momentum</div>
+        <span class="metric-value">--</span>
+      </div>
+      <div class="metric">
+        <div class="metric-label">News Heat</div>
+        <span class="metric-value">+2.0</span>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Market Timing Gap</div>
+        <span class="metric-value">4h</span>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="panel">
+        <h3>Risk Readout</h3>
+        <p>Risk level: <strong>moderate</strong></p>
+        <p>Confidence: <strong>high</strong></p>
+        <p>Composite market risk: <strong>58.3%</strong></p>
+      </div>
+      <div class="panel">
+        <h3>Coverage Note</h3>
+        <p class="note">2 market families and 1 news bundles were ingested.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="kicker">Page 2</div>
+    <h2>MARKET VS PUBLIC SIGNALS</h2>
+    <p>Public markets, news flow, and oil proxies should be read together rather than in isolation.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Signal</th>
+          <th>Value</th>
+          <th>Interpretation</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Direct market</td>
+          <td>50.0%</td>
+          <td>Primary public target for normal transit over the next 7 days.</td>
+        </tr>
+        <tr>
+          <td>Composite market</td>
+          <td>58.3%</td>
+          <td>Proxy basket for wider commodity and regional stress.</td>
+        </tr>
+        <tr>
+          <td>News spike</td>
+          <td>+2.0</td>
+          <td>24h public headline pressure change.</td>
+        </tr>
+        <tr>
+          <td>Oil proxy move</td>
+          <td>+1.5</td>
+          <td>WTI front-month absolute 24h move.</td>
+        </tr>
+        <tr>
+          <td>Timing gap</td>
+          <td>4h</td>
+          <td>Approximate delay between public news flow and direct market follow-through.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="page">
+    <div class="kicker">Page 3</div>
+    <h2>THREE PATHS FORWARD</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Scenario</th>
+          <th>Prob</th>
+          <th>Confidence</th>
+          <th>Implication</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td><strong>Normal</strong></td>
+          <td>31.8%</td>
+          <td>low</td>
+          <td>Transit remains open, but risk monitoring still matters because proxy markets remain elevated.</td>
+        </tr>
+        
+        <tr>
+          <td><strong>Partial Disruption</strong></td>
+          <td>40.9%</td>
+          <td>medium</td>
+          <td>Shipping friction, insurance repricing, and crude volatility remain the base public-market stress case.</td>
+        </tr>
+        
+        <tr>
+          <td><strong>Blockade / Major Escalation</strong></td>
+          <td>27.3%</td>
+          <td>medium</td>
+          <td>A rapid closure or military escalation would widen the move across oil, freight, and insurance proxies.</td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </section>
+
+  <section class="page">
+    <div class="kicker">Page 4</div>
+    <h2>WHAT THIS MEANS FOR COMMODITIES</h2>
+    <div class="grid">
+      <div class="panel">
+        <h3>Energy</h3>
+        <p>WTI and Brent proxies are included as public stress references rather than direct targets.</p>
+      </div>
+      <div class="panel">
+        <h3>Shipping</h3>
+        <p>Direct Hormuz market families remain the clearest public signal for transit-normalization risk.</p>
+      </div>
+      <div class="panel">
+        <h3>Insurance</h3>
+        <p>Insurance and freight pressure are inferred from public news bundles and commodity repricing proxies.</p>
+      </div>
+      <div class="panel">
+        <h3>Model Boundary</h3>
+        <p>This repository intentionally excludes private user-behavior inputs and any internal pricing layer.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="kicker">Page 5</div>
+    <h2>WHAT TO WATCH / WHAT TO DO NOW</h2>
+    <ul>
+      <li>Track direct Hormuz market momentum against fresh public headline bursts.</li>
+      <li>Watch whether oil proxy moves confirm the direct market instead of fading it.</li>
+      <li>Treat widening timing gaps as a sign that public markets may still be catching up.</li>
+      <li>Use the proxy basket as an overlay, not as the canonical target.</li>
+    </ul>
+  </section>
+
+  <section class="page">
+    <div class="kicker">Page 6</div>
+    <h2>EVIDENCE BASE</h2>
+    <div class="panel">
+      <h3>Market Rows</h3>
+      <table>
+        <thead>
+          <tr><th>Source</th><th>Family</th><th>Market</th><th>Prob Yes</th></tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td>polymarket</td>
+            <td>will-ships-transit-the-strait-of-hormuz-on-any-day-in-march</td>
+            <td>Below 10 ships</td>
+            <td>20.0%</td>
+          </tr>
+          
+          <tr>
+            <td>polymarket</td>
+            <td>will-ships-transit-the-strait-of-hormuz-on-any-day-in-march</td>
+            <td>10 to 20 ships</td>
+            <td>60.0%</td>
+          </tr>
+          
+          <tr>
+            <td>polymarket</td>
+            <td>will-ships-transit-the-strait-of-hormuz-on-any-day-in-march</td>
+            <td>Above 20 ships</td>
+            <td>20.0%</td>
+          </tr>
+          
+          <tr>
+            <td>kalshi</td>
+            <td>KXWTI-26MAR31</td>
+            <td>Below 65</td>
+            <td>25.0%</td>
+          </tr>
+          
+          <tr>
+            <td>kalshi</td>
+            <td>KXWTI-26MAR31</td>
+            <td>Above 75</td>
+            <td>35.0%</td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </div>
+    <div class="panel" style="margin-top: 16px;">
+      <h3>Headline Rows</h3>
+      <table>
+        <thead>
+          <tr><th>Source</th><th>Role</th><th>Headline</th></tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td>gdelt</td>
+            <td>core_topic_news</td>
+            <td>Shipping risk rises</td>
+          </tr>
+          
+          <tr>
+            <td>gdelt</td>
+            <td>core_topic_news</td>
+            <td>Oil traders watch Hormuz</td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </div>
+  </section>
+</body>
+</html>

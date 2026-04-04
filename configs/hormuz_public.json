@@ -1,0 +1,211 @@
+{
+  "name": "hormuz_public",
+  "topic_id": "hormuz_strait",
+  "as_of_date": "2026-03-28",
+  "polymarket": {
+    "events": [
+      {
+        "slug": "will-iran-close-the-strait-of-hormuz-by-2027",
+        "tier": "tier_1_direct_historical",
+        "role": "direct_closure_ladder",
+        "notes": "Resolved direct closure ladder kept as a structural anchor."
+      },
+      {
+        "slug": "will-ships-transit-the-strait-of-hormuz-on-any-day-in-march",
+        "tier": "tier_1_direct_current",
+        "role": "direct_traffic_distribution",
+        "notes": "Direct public-market proxy for near-term transit health."
+      },
+      {
+        "slug": "cl-hit-jun-2026",
+        "tier": "tier_2_commodity_proxy",
+        "role": "oil_shock_proxy",
+        "notes": "Oil shock proxy for wider commodity stress."
+      },
+      {
+        "slug": "cl-over-under-jun-2026",
+        "tier": "tier_2_commodity_proxy",
+        "role": "oil_level_proxy",
+        "notes": "Oil settlement threshold proxy."
+      },
+      {
+        "slug": "us-iran-nuclear-deal-by-june-30",
+        "tier": "tier_3_diplomacy_proxy",
+        "role": "iran_diplomacy_short_horizon",
+        "notes": "Short-horizon diplomacy proxy."
+      },
+      {
+        "slug": "will-the-us-invade-iran-before-2027",
+        "tier": "tier_3_escalation_proxy",
+        "role": "military_escalation_proxy",
+        "notes": "High-signal escalation proxy."
+      }
+    ]
+  },
+  "kalshi": {
+    "base_url": "https://api.elections.kalshi.com/trade-api/v2/events",
+    "events": [
+      {
+        "event_ticker": "KXCLOSEHORMUZ-27JAN",
+        "tier": "tier_1_direct_historical",
+        "role": "direct_closure_ladder",
+        "notes": "Direct closure ladder."
+      },
+      {
+        "event_ticker": "KXHORMUZTRAFFICW-26MAR31",
+        "tier": "tier_1_direct_current",
+        "role": "weekly_traffic_distribution",
+        "notes": "Weekly transit-call thresholds."
+      },
+      {
+        "event_ticker": "KXHORMUZTRAFFIC-26APR01",
+        "tier": "tier_1_direct_current",
+        "role": "moving_average_traffic_distribution",
+        "notes": "7-day moving average traffic thresholds."
+      },
+      {
+        "event_ticker": "KXHORMUZNORM-26MAR17",
+        "tier": "tier_1_direct_current",
+        "role": "return_to_normal_ladder",
+        "notes": "Return-to-normal timing ladder."
+      },
+      {
+        "event_ticker": "KXWTI-26MAR31",
+        "tier": "tier_2_commodity_proxy",
+        "role": "wti_thresholds",
+        "notes": "WTI threshold ladder."
+      },
+      {
+        "event_ticker": "KXBRENTW-26APR0317",
+        "tier": "tier_2_commodity_proxy",
+        "role": "brent_thresholds",
+        "notes": "Brent threshold ladder."
+      }
+    ]
+  },
+  "gdelt": {
+    "base_url": "https://api.gdeltproject.org/api/v2/doc/doc",
+    "max_records_per_query": 5,
+    "pause_seconds": 1.0,
+    "queries": [
+      {
+        "id": "hormuz_core",
+        "role": "core_topic_news",
+        "query": "\"Hormuz Strait\" OR \"Strait of Hormuz\""
+      },
+      {
+        "id": "hormuz_shipping",
+        "role": "shipping_traffic_news",
+        "query": "(\"Hormuz Strait\" OR \"Strait of Hormuz\") AND (shipping OR tanker OR transit OR vessel)"
+      },
+      {
+        "id": "hormuz_closure",
+        "role": "closure_escalation_news",
+        "query": "(\"Hormuz Strait\" OR \"Strait of Hormuz\") AND (closure OR blockade OR naval OR missile OR attack)"
+      },
+      {
+        "id": "hormuz_oil",
+        "role": "oil_impact_news",
+        "query": "(\"Hormuz Strait\" OR \"Strait of Hormuz\") AND (oil OR Brent OR WTI OR crude OR supply)"
+      },
+      {
+        "id": "iran_us_diplomacy",
+        "role": "diplomacy_news",
+        "query": "Iran AND (\"nuclear deal\" OR JCPOA OR diplomacy OR sanctions OR negotiation)"
+      },
+      {
+        "id": "gulf_military_posture",
+        "role": "military_posture_news",
+        "query": "(Hormuz OR Gulf) AND (naval OR carrier OR escort OR deployment OR military) AND (Iran OR U.S. OR Saudi)"
+      }
+    ]
+  },
+  "google_news": {
+    "base_url": "https://news.google.com/rss/search",
+    "limit": 8,
+    "pause_seconds": 1.0,
+    "hl": "en-US",
+    "gl": "US",
+    "ceid": "US:en",
+    "queries": [
+      {
+        "id": "google_hormuz_core",
+        "role": "core_topic_news",
+        "query": "\"Hormuz Strait\""
+      },
+      {
+        "id": "google_hormuz_shipping",
+        "role": "shipping_traffic_news",
+        "query": "\"Hormuz Strait\" shipping tanker transit vessel"
+      },
+      {
+        "id": "google_hormuz_oil",
+        "role": "oil_impact_news",
+        "query": "\"Hormuz Strait\" oil Brent WTI crude supply"
+      }
+    ]
+  },
+  "social_discourse": {
+    "reddit": {
+      "base_url": "https://www.reddit.com/search.json",
+      "limit": 8,
+      "pause_seconds": 1.0,
+      "queries": [
+        {
+          "id": "hormuz_discourse",
+          "role": "platform_discourse",
+          "query": "\"Hormuz Strait\" OR \"Strait of Hormuz\""
+        },
+        {
+          "id": "iran_discourse",
+          "role": "platform_discourse",
+          "query": "Iran (Hormuz OR tanker OR oil OR naval OR strike)"
+        }
+      ]
+    },
+    "hackernews": {
+      "base_url": "https://hn.algolia.com/api/v1/search_by_date",
+      "hits_per_page": 8,
+      "pause_seconds": 1.0,
+      "queries": [
+        {
+          "id": "hormuz_discourse",
+          "role": "platform_discourse",
+          "query": "Hormuz Strait"
+        },
+        {
+          "id": "iran_discourse",
+          "role": "platform_discourse",
+          "query": "Iran oil tanker strike"
+        }
+      ]
+    }
+  },
+  "oil_prices": {
+    "start": "2026-01-01",
+    "interval": "1d",
+    "tickers": [
+      {
+        "ticker": "CL=F",
+        "label": "wti_front_month",
+        "role": "oil_spot_series"
+      },
+      {
+        "ticker": "BZ=F",
+        "label": "brent_front_month",
+        "role": "oil_spot_series"
+      },
+      {
+        "ticker": "USO",
+        "label": "uso_etf",
+        "role": "oil_spot_series"
+      },
+      {
+        "ticker": "XLE",
+        "label": "energy_equity_proxy",
+        "role": "oil_spot_series"
+      }
+    ]
+  }
+}
+

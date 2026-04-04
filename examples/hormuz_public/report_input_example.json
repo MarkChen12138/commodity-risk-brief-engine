@@ -1,0 +1,754 @@
+{
+  "schema_version": "report_input.v1",
+  "report_input_id": "rpt_sig_hormuz_strait_20260328",
+  "topic_id": "hormuz_strait",
+  "snapshot_id": "sig_hormuz_strait_20260328",
+  "as_of": "2026-03-28T12:00:00Z",
+  "metric_definitions": [
+    {
+      "key": "market_prob_direct_hormuz",
+      "label": "Direct Market Normal Probability",
+      "units": "probability"
+    },
+    {
+      "key": "market_prob_direct_hormuz_delta_24h",
+      "label": "24h Market Momentum",
+      "units": "points"
+    },
+    {
+      "key": "news_intensity_delta_24h",
+      "label": "News Heat",
+      "units": "articles"
+    },
+    {
+      "key": "market_timing_gap_hours",
+      "label": "Market Timing Gap",
+      "units": "hours"
+    }
+  ],
+  "summary": {
+    "headline": "Hormuz Strait public market and news snapshot",
+    "canonical_target": "P(Normal Transit | next 7 days)",
+    "canonical_target_key": "normal_transit_next_7d",
+    "target_horizon_days": 7,
+    "risk_level": "moderate",
+    "risk_score": 0.38888888888888923,
+    "confidence": "high",
+    "momentum_direction": "flat",
+    "market_prob_direct_hormuz": 0.5,
+    "market_prob_direct_hormuz_delta_24h": null,
+    "market_prob_composite_risk": 0.5833333333333343,
+    "market_prob_composite_risk_delta_24h": null,
+    "market_prob_normal": 0.5,
+    "market_prob_delta_24h": null,
+    "news_intensity_delta_24h": 2.0,
+    "market_timing_gap_hours": 4,
+    "coverage_note": "2 market families and 1 news bundles were ingested."
+  },
+  "signals": {
+    "target_definition": {
+      "canonical_target": "P(Normal Transit | next 7 days)",
+      "canonical_target_key": "normal_transit_next_7d",
+      "target_horizon_days": 7,
+      "primary_market_reference": "direct_hormuz"
+    },
+    "market": {
+      "direct_hormuz": {
+        "aggregate_normal_prob": 0.5,
+        "aggregate_risk_prob": 0.5,
+        "families": [
+          {
+            "family_id": "polymarket:will-ships-transit-the-strait-of-hormuz-on-any-day-in-march",
+            "source": "polymarket",
+            "family_ref": "will-ships-transit-the-strait-of-hormuz-on-any-day-in-march",
+            "title": "Direct transit distribution",
+            "role": "direct_traffic_distribution",
+            "normal_prob": 0.5,
+            "risk_score": 0.5,
+            "momentum": {
+              "available": false,
+              "delta_24h_average": null,
+              "direction": "flat"
+            }
+          }
+        ]
+      },
+      "composite_risk": {
+        "aggregate_normal_prob": 0.41666666666666574,
+        "aggregate_risk_prob": 0.5833333333333343,
+        "families": [
+          {
+            "family_id": "kalshi:KXWTI-26MAR31",
+            "source": "kalshi",
+            "family_ref": "KXWTI-26MAR31",
+            "title": "WTI thresholds",
+            "role": "wti_thresholds",
+            "normal_prob": 0.41666666666666574,
+            "risk_score": 0.5833333333333343,
+            "momentum": {
+              "available": false,
+              "delta_24h_average": null,
+              "direction": "flat"
+            }
+          }
+        ]
+      }
+    },
+    "news": {
+      "article_count": 2,
+      "families": [
+        {
+          "family_id": "gdelt:hormuz_core",
+          "source": "gdelt",
+          "role": "core_topic_news",
+          "article_count": 2
+        }
+      ]
+    },
+    "context": {
+      "social_discourse": {
+        "post_count": 1,
+        "queries": [
+          {
+            "id": "hormuz_discourse",
+            "role": "platform_discourse",
+            "platform": "reddit",
+            "query": "Hormuz Strait",
+            "post_count": 1,
+            "posts": [
+              {
+                "created_at": "2026-03-28T09:00:00Z",
+                "title": "Hormuz discussion"
+              }
+            ],
+            "fetch_error": null
+          }
+        ]
+      },
+      "oil_prices": {
+        "wti_close": 72.5,
+        "wti_change_24h": 1.5,
+        "brent_close": 74.8,
+        "brent_change_24h": 1.2999999999999972,
+        "series": [
+          {
+            "ticker": "CL=F",
+            "label": "wti_front_month",
+            "role": "oil_spot_series",
+            "rows": [
+              {
+                "date": "2026-03-27T00:00:00Z",
+                "open": 70.0,
+                "high": 72.0,
+                "low": 69.5,
+                "close": 71.0,
+                "volume": 1000
+              },
+              {
+                "date": "2026-03-28T00:00:00Z",
+                "open": 71.0,
+                "high": 73.0,
+                "low": 70.5,
+                "close": 72.5,
+                "volume": 1200
+              }
+            ]
+          },
+          {
+            "ticker": "BZ=F",
+            "label": "brent_front_month",
+            "role": "oil_spot_series",
+            "rows": [
+              {
+                "date": "2026-03-27T00:00:00Z",
+                "open": 73.0,
+                "high": 74.0,
+                "low": 72.5,
+                "close": 73.5,
+                "volume": 900
+              },
+              {
+                "date": "2026-03-28T00:00:00Z",
+                "open": 73.5,
+                "high": 75.0,
+                "low": 73.0,
+                "close": 74.8,
+                "volume": 950
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "signal_alignment": {
+      "direct_market": 0.5,
+      "composite_market": 0.5833333333333343,
+      "news_spike": 2.0,
+      "oil_proxy_move": 1.5,
+      "timing_gap": 4
+    }
+  },
+  "scenario_inputs": {
+    "scenario_set": [
+      {
+        "id": "A",
+        "name": "Normal",
+        "probability": 0.3181818181818181,
+        "confidence": "low",
+        "implication": "Transit remains open, but risk monitoring still matters because proxy markets remain elevated."
+      },
+      {
+        "id": "B",
+        "name": "Partial Disruption",
+        "probability": 0.40909090909090906,
+        "confidence": "medium",
+        "implication": "Shipping friction, insurance repricing, and crude volatility remain the base public-market stress case."
+      },
+      {
+        "id": "C",
+        "name": "Blockade / Major Escalation",
+        "probability": 0.2727272727272727,
+        "confidence": "medium",
+        "implication": "A rapid closure or military escalation would widen the move across oil, freight, and insurance proxies."
+      }
+    ],
+    "primary_focus": "B"
+  },
+  "evidence": {
+    "market_families": [
+      {
+        "family_id": "polymarket:will-ships-transit-the-strait-of-hormuz-on-any-day-in-march",
+        "source": "polymarket",
+        "family_ref": "will-ships-transit-the-strait-of-hormuz-on-any-day-in-march",
+        "role": "direct_traffic_distribution",
+        "signal_group": "shipping",
+        "family_type": "range_distribution",
+        "metric_name": "traffic_distribution",
+        "units": "ships",
+        "risk_polarity": "down",
+        "report_bucket": "market_direct",
+        "scoring_weight": 1.0,
+        "tier": "tier_1_direct_current",
+        "title": "Direct transit distribution",
+        "market_count": 3,
+        "fetch_error": null,
+        "success": true,
+        "risk_score": 0.5,
+        "normal_prob": 0.5,
+        "observations": [
+          {
+            "market_ref": "1",
+            "label": "Below 10 ships",
+            "prob_yes": 0.2,
+            "weight": 1.0,
+            "threshold_value": 10.0,
+            "range_low": null,
+            "range_high": 10.0,
+            "range_midpoint": 9.5,
+            "date_value": null,
+            "momentum": {
+              "available": false,
+              "delta_24h": null
+            }
+          },
+          {
+            "market_ref": "2",
+            "label": "10 to 20 ships",
+            "prob_yes": 0.6,
+            "weight": 1.0,
+            "threshold_value": 10.0,
+            "range_low": 10.0,
+            "range_high": 20.0,
+            "range_midpoint": 15.0,
+            "date_value": null,
+            "momentum": {
+              "available": false,
+              "delta_24h": null
+            }
+          },
+          {
+            "market_ref": "3",
+            "label": "Above 20 ships",
+            "prob_yes": 0.2,
+            "weight": 1.0,
+            "threshold_value": 20.0,
+            "range_low": 20.0,
+            "range_high": null,
+            "range_midpoint": 20.5,
+            "date_value": null,
+            "momentum": {
+              "available": false,
+              "delta_24h": null
+            }
+          }
+        ],
+        "momentum": {
+          "available": false,
+          "delta_24h_average": null,
+          "direction": "flat"
+        }
+      },
+      {
+        "family_id": "kalshi:KXWTI-26MAR31",
+        "source": "kalshi",
+        "family_ref": "KXWTI-26MAR31",
+        "role": "wti_thresholds",
+        "signal_group": "commodity",
+        "family_type": "threshold_ladder",
+        "metric_name": "wti_thresholds",
+        "units": "price",
+        "risk_polarity": "up",
+        "report_bucket": "market_proxy",
+        "scoring_weight": 0.7,
+        "tier": "tier_2_commodity_proxy",
+        "title": "WTI thresholds",
+        "market_count": 2,
+        "fetch_error": null,
+        "success": true,
+        "risk_score": 0.5833333333333343,
+        "normal_prob": 0.41666666666666574,
+        "observations": [
+          {
+            "market_ref": "A",
+            "label": "Below 65",
+            "prob_yes": 0.25,
+            "weight": 1.0,
+            "threshold_value": 65.0,
+            "range_low": null,
+            "range_high": 65.0,
+            "range_midpoint": 64.5,
+            "date_value": null,
+            "momentum": {
+              "available": false,
+              "delta_24h": null
+            }
+          },
+          {
+            "market_ref": "B",
+            "label": "Above 75",
+            "prob_yes": 0.35,
+            "weight": 1.0,
+            "threshold_value": 75.0,
+            "range_low": 75.0,
+            "range_high": null,
+            "range_midpoint": 75.5,
+            "date_value": null,
+            "momentum": {
+              "available": false,
+              "delta_24h": null
+            }
+          }
+        ],
+        "momentum": {
+          "available": false,
+          "delta_24h_average": null,
+          "direction": "flat"
+        }
+      }
+    ],
+    "news_queries": [
+      {
+        "family_id": "gdelt:hormuz_core",
+        "source": "gdelt",
+        "family_ref": "hormuz_core",
+        "role": "core_topic_news",
+        "signal_group": "news",
+        "family_type": "news_bundle",
+        "metric_name": "core_topic_news",
+        "units": "articles",
+        "risk_polarity": "up",
+        "report_bucket": "news",
+        "scoring_weight": 1.0,
+        "tier": "narrative",
+        "title": "hormuz_core",
+        "market_count": 0,
+        "fetch_error": null,
+        "success": true,
+        "risk_score": 0.25,
+        "normal_prob": 0.75,
+        "implied_state": {
+          "article_count": 2,
+          "latest_seen": "2026-03-28T11:00:00+00:00",
+          "top_domains": [
+            [
+              "example.com",
+              2
+            ]
+          ]
+        },
+        "observations": [
+          {
+            "title": "Shipping risk rises",
+            "url": "https://example.com/a",
+            "domain": "example.com",
+            "seendate": "20260328T100000Z"
+          },
+          {
+            "title": "Oil traders watch Hormuz",
+            "url": "https://example.com/b",
+            "domain": "example.com",
+            "seendate": "20260328T110000Z"
+          }
+        ],
+        "momentum": {
+          "available": false,
+          "delta_24h_average": null,
+          "direction": "flat"
+        }
+      }
+    ],
+    "market_contract_rows": [
+      {
+        "source": "polymarket",
+        "family_ref": "will-ships-transit-the-strait-of-hormuz-on-any-day-in-march",
+        "role": "direct_traffic_distribution",
+        "label": "Below 10 ships",
+        "market_ref": "1",
+        "prob_yes": 0.2
+      },
+      {
+        "source": "polymarket",
+        "family_ref": "will-ships-transit-the-strait-of-hormuz-on-any-day-in-march",
+        "role": "direct_traffic_distribution",
+        "label": "10 to 20 ships",
+        "market_ref": "2",
+        "prob_yes": 0.6
+      },
+      {
+        "source": "polymarket",
+        "family_ref": "will-ships-transit-the-strait-of-hormuz-on-any-day-in-march",
+        "role": "direct_traffic_distribution",
+        "label": "Above 20 ships",
+        "market_ref": "3",
+        "prob_yes": 0.2
+      },
+      {
+        "source": "kalshi",
+        "family_ref": "KXWTI-26MAR31",
+        "role": "wti_thresholds",
+        "label": "Below 65",
+        "market_ref": "A",
+        "prob_yes": 0.25
+      },
+      {
+        "source": "kalshi",
+        "family_ref": "KXWTI-26MAR31",
+        "role": "wti_thresholds",
+        "label": "Above 75",
+        "market_ref": "B",
+        "prob_yes": 0.35
+      }
+    ],
+    "news_headlines": [
+      {
+        "source": "gdelt",
+        "family_ref": "hormuz_core",
+        "role": "core_topic_news",
+        "title": "Shipping risk rises",
+        "url": "https://example.com/a",
+        "domain": "example.com",
+        "published_at": "20260328T100000Z"
+      },
+      {
+        "source": "gdelt",
+        "family_ref": "hormuz_core",
+        "role": "core_topic_news",
+        "title": "Oil traders watch Hormuz",
+        "url": "https://example.com/b",
+        "domain": "example.com",
+        "published_at": "20260328T110000Z"
+      }
+    ],
+    "social_discourse": [
+      {
+        "id": "hormuz_discourse",
+        "role": "platform_discourse",
+        "platform": "reddit",
+        "query": "Hormuz Strait",
+        "post_count": 1,
+        "posts": [
+          {
+            "created_at": "2026-03-28T09:00:00Z",
+            "title": "Hormuz discussion"
+          }
+        ],
+        "fetch_error": null
+      }
+    ],
+    "oil_prices": [
+      {
+        "ticker": "CL=F",
+        "label": "wti_front_month",
+        "role": "oil_spot_series",
+        "rows": [
+          {
+            "date": "2026-03-27T00:00:00Z",
+            "open": 70.0,
+            "high": 72.0,
+            "low": 69.5,
+            "close": 71.0,
+            "volume": 1000
+          },
+          {
+            "date": "2026-03-28T00:00:00Z",
+            "open": 71.0,
+            "high": 73.0,
+            "low": 70.5,
+            "close": 72.5,
+            "volume": 1200
+          }
+        ]
+      },
+      {
+        "ticker": "BZ=F",
+        "label": "brent_front_month",
+        "role": "oil_spot_series",
+        "rows": [
+          {
+            "date": "2026-03-27T00:00:00Z",
+            "open": 73.0,
+            "high": 74.0,
+            "low": 72.5,
+            "close": 73.5,
+            "volume": 900
+          },
+          {
+            "date": "2026-03-28T00:00:00Z",
+            "open": 73.5,
+            "high": 75.0,
+            "low": 73.0,
+            "close": 74.8,
+            "volume": 950
+          }
+        ]
+      }
+    ],
+    "data_gaps": []
+  },
+  "ai_layers": {
+    "raw_info": {
+      "market_rows": [
+        {
+          "source": "polymarket",
+          "family_ref": "will-ships-transit-the-strait-of-hormuz-on-any-day-in-march",
+          "role": "direct_traffic_distribution",
+          "label": "Below 10 ships",
+          "market_ref": "1",
+          "prob_yes": 0.2
+        },
+        {
+          "source": "polymarket",
+          "family_ref": "will-ships-transit-the-strait-of-hormuz-on-any-day-in-march",
+          "role": "direct_traffic_distribution",
+          "label": "10 to 20 ships",
+          "market_ref": "2",
+          "prob_yes": 0.6
+        },
+        {
+          "source": "polymarket",
+          "family_ref": "will-ships-transit-the-strait-of-hormuz-on-any-day-in-march",
+          "role": "direct_traffic_distribution",
+          "label": "Above 20 ships",
+          "market_ref": "3",
+          "prob_yes": 0.2
+        },
+        {
+          "source": "kalshi",
+          "family_ref": "KXWTI-26MAR31",
+          "role": "wti_thresholds",
+          "label": "Below 65",
+          "market_ref": "A",
+          "prob_yes": 0.25
+        },
+        {
+          "source": "kalshi",
+          "family_ref": "KXWTI-26MAR31",
+          "role": "wti_thresholds",
+          "label": "Above 75",
+          "market_ref": "B",
+          "prob_yes": 0.35
+        }
+      ],
+      "news_rows": [
+        {
+          "source": "gdelt",
+          "family_ref": "hormuz_core",
+          "role": "core_topic_news",
+          "title": "Shipping risk rises",
+          "url": "https://example.com/a",
+          "domain": "example.com",
+          "published_at": "20260328T100000Z"
+        },
+        {
+          "source": "gdelt",
+          "family_ref": "hormuz_core",
+          "role": "core_topic_news",
+          "title": "Oil traders watch Hormuz",
+          "url": "https://example.com/b",
+          "domain": "example.com",
+          "published_at": "20260328T110000Z"
+        }
+      ]
+    },
+    "signal_detection": {
+      "signals": [
+        {
+          "id": "news_spike",
+          "label": "News Heat",
+          "summary": "News intensity changed by +2.0 articles over 24h.",
+          "value": 2.0
+        },
+        {
+          "id": "market_timing_gap",
+          "label": "Market Timing Gap",
+          "summary": "Public news led direct market repricing by about 4 hours.",
+          "value": 4
+        }
+      ]
+    },
+    "evidence_map": {
+      "claims": [
+        {
+          "claim": "Direct market price is the canonical public target.",
+          "evidence": [
+            {
+              "source": "polymarket",
+              "family_ref": "will-ships-transit-the-strait-of-hormuz-on-any-day-in-march",
+              "role": "direct_traffic_distribution",
+              "label": "Below 10 ships",
+              "market_ref": "1",
+              "prob_yes": 0.2
+            },
+            {
+              "source": "polymarket",
+              "family_ref": "will-ships-transit-the-strait-of-hormuz-on-any-day-in-march",
+              "role": "direct_traffic_distribution",
+              "label": "10 to 20 ships",
+              "market_ref": "2",
+              "prob_yes": 0.6
+            },
+            {
+              "source": "polymarket",
+              "family_ref": "will-ships-transit-the-strait-of-hormuz-on-any-day-in-march",
+              "role": "direct_traffic_distribution",
+              "label": "Above 20 ships",
+              "market_ref": "3",
+              "prob_yes": 0.2
+            },
+            {
+              "source": "kalshi",
+              "family_ref": "KXWTI-26MAR31",
+              "role": "wti_thresholds",
+              "label": "Below 65",
+              "market_ref": "A",
+              "prob_yes": 0.25
+            },
+            {
+              "source": "kalshi",
+              "family_ref": "KXWTI-26MAR31",
+              "role": "wti_thresholds",
+              "label": "Above 75",
+              "market_ref": "B",
+              "prob_yes": 0.35
+            }
+          ]
+        },
+        {
+          "claim": "Public news flow is used as the primary narrative timing layer.",
+          "evidence": [
+            {
+              "source": "gdelt",
+              "family_ref": "hormuz_core",
+              "role": "core_topic_news",
+              "title": "Shipping risk rises",
+              "url": "https://example.com/a",
+              "domain": "example.com",
+              "published_at": "20260328T100000Z"
+            },
+            {
+              "source": "gdelt",
+              "family_ref": "hormuz_core",
+              "role": "core_topic_news",
+              "title": "Oil traders watch Hormuz",
+              "url": "https://example.com/b",
+              "domain": "example.com",
+              "published_at": "20260328T110000Z"
+            }
+          ]
+        }
+      ]
+    },
+    "market_contract_rows": [
+      {
+        "source": "polymarket",
+        "family_ref": "will-ships-transit-the-strait-of-hormuz-on-any-day-in-march",
+        "role": "direct_traffic_distribution",
+        "label": "Below 10 ships",
+        "market_ref": "1",
+        "prob_yes": 0.2
+      },
+      {
+        "source": "polymarket",
+        "family_ref": "will-ships-transit-the-strait-of-hormuz-on-any-day-in-march",
+        "role": "direct_traffic_distribution",
+        "label": "10 to 20 ships",
+        "market_ref": "2",
+        "prob_yes": 0.6
+      },
+      {
+        "source": "polymarket",
+        "family_ref": "will-ships-transit-the-strait-of-hormuz-on-any-day-in-march",
+        "role": "direct_traffic_distribution",
+        "label": "Above 20 ships",
+        "market_ref": "3",
+        "prob_yes": 0.2
+      },
+      {
+        "source": "kalshi",
+        "family_ref": "KXWTI-26MAR31",
+        "role": "wti_thresholds",
+        "label": "Below 65",
+        "market_ref": "A",
+        "prob_yes": 0.25
+      },
+      {
+        "source": "kalshi",
+        "family_ref": "KXWTI-26MAR31",
+        "role": "wti_thresholds",
+        "label": "Above 75",
+        "market_ref": "B",
+        "prob_yes": 0.35
+      }
+    ],
+    "news_headlines": [
+      {
+        "source": "gdelt",
+        "family_ref": "hormuz_core",
+        "role": "core_topic_news",
+        "title": "Shipping risk rises",
+        "url": "https://example.com/a",
+        "domain": "example.com",
+        "published_at": "20260328T100000Z"
+      },
+      {
+        "source": "gdelt",
+        "family_ref": "hormuz_core",
+        "role": "core_topic_news",
+        "title": "Oil traders watch Hormuz",
+        "url": "https://example.com/b",
+        "domain": "example.com",
+        "published_at": "20260328T110000Z"
+      }
+    ]
+  },
+  "rendering_hints": {
+    "page_1": {
+      "title": "HORMUZ STRAIT RISK BRIEF",
+      "subtitle": "Market vs Public Signals"
+    },
+    "page_2": {
+      "title": "MARKET VS PUBLIC SIGNALS",
+      "lead_statement": "Public markets, news flow, and oil proxies should be read together rather than in isolation."
+    }
+  }
+}

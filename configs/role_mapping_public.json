@@ -1,0 +1,157 @@
+{
+  "roles": {
+    "direct_closure_ladder": {
+      "signal_group": "shipping",
+      "family_type": "timing_ladder",
+      "metric_name": "closure_timing",
+      "units": "date",
+      "risk_polarity": "up",
+      "report_bucket": "market_direct",
+      "scoring_weight": 1.0
+    },
+    "direct_traffic_distribution": {
+      "signal_group": "shipping",
+      "family_type": "range_distribution",
+      "metric_name": "traffic_distribution",
+      "units": "ships",
+      "risk_polarity": "down",
+      "report_bucket": "market_direct",
+      "scoring_weight": 1.0
+    },
+    "weekly_traffic_distribution": {
+      "signal_group": "shipping",
+      "family_type": "range_distribution",
+      "metric_name": "weekly_traffic_distribution",
+      "units": "ships",
+      "risk_polarity": "down",
+      "report_bucket": "market_direct",
+      "scoring_weight": 0.9
+    },
+    "moving_average_traffic_distribution": {
+      "signal_group": "shipping",
+      "family_type": "range_distribution",
+      "metric_name": "moving_average_traffic_distribution",
+      "units": "ships",
+      "risk_polarity": "down",
+      "report_bucket": "market_direct",
+      "scoring_weight": 0.9
+    },
+    "return_to_normal_ladder": {
+      "signal_group": "shipping",
+      "family_type": "timing_ladder",
+      "metric_name": "return_to_normal",
+      "units": "date",
+      "risk_polarity": "down",
+      "report_bucket": "market_direct",
+      "scoring_weight": 0.8
+    },
+    "oil_shock_proxy": {
+      "signal_group": "commodity",
+      "family_type": "binary",
+      "metric_name": "oil_shock_proxy",
+      "units": "probability",
+      "risk_polarity": "up",
+      "report_bucket": "market_proxy",
+      "scoring_weight": 0.7
+    },
+    "oil_level_proxy": {
+      "signal_group": "commodity",
+      "family_type": "threshold_ladder",
+      "metric_name": "oil_level_proxy",
+      "units": "price",
+      "risk_polarity": "up",
+      "report_bucket": "market_proxy",
+      "scoring_weight": 0.7
+    },
+    "wti_thresholds": {
+      "signal_group": "commodity",
+      "family_type": "threshold_ladder",
+      "metric_name": "wti_thresholds",
+      "units": "price",
+      "risk_polarity": "up",
+      "report_bucket": "market_proxy",
+      "scoring_weight": 0.7
+    },
+    "brent_thresholds": {
+      "signal_group": "commodity",
+      "family_type": "threshold_ladder",
+      "metric_name": "brent_thresholds",
+      "units": "price",
+      "risk_polarity": "up",
+      "report_bucket": "market_proxy",
+      "scoring_weight": 0.7
+    },
+    "iran_diplomacy_short_horizon": {
+      "signal_group": "diplomacy",
+      "family_type": "timing_ladder",
+      "metric_name": "diplomacy_progress",
+      "units": "date",
+      "risk_polarity": "down",
+      "report_bucket": "market_proxy",
+      "scoring_weight": 0.5
+    },
+    "military_escalation_proxy": {
+      "signal_group": "military",
+      "family_type": "binary",
+      "metric_name": "military_escalation",
+      "units": "probability",
+      "risk_polarity": "up",
+      "report_bucket": "market_proxy",
+      "scoring_weight": 0.8
+    },
+    "core_topic_news": {
+      "signal_group": "news",
+      "family_type": "news_bundle",
+      "metric_name": "core_topic_news",
+      "units": "articles",
+      "risk_polarity": "up",
+      "report_bucket": "news",
+      "scoring_weight": 1.0
+    },
+    "shipping_traffic_news": {
+      "signal_group": "news",
+      "family_type": "news_bundle",
+      "metric_name": "shipping_traffic_news",
+      "units": "articles",
+      "risk_polarity": "up",
+      "report_bucket": "news",
+      "scoring_weight": 0.9
+    },
+    "closure_escalation_news": {
+      "signal_group": "news",
+      "family_type": "news_bundle",
+      "metric_name": "closure_escalation_news",
+      "units": "articles",
+      "risk_polarity": "up",
+      "report_bucket": "news",
+      "scoring_weight": 1.0
+    },
+    "oil_impact_news": {
+      "signal_group": "news",
+      "family_type": "news_bundle",
+      "metric_name": "oil_impact_news",
+      "units": "articles",
+      "risk_polarity": "up",
+      "report_bucket": "news",
+      "scoring_weight": 0.8
+    },
+    "diplomacy_news": {
+      "signal_group": "news",
+      "family_type": "news_bundle",
+      "metric_name": "diplomacy_news",
+      "units": "articles",
+      "risk_polarity": "up",
+      "report_bucket": "news",
+      "scoring_weight": 0.6
+    },
+    "military_posture_news": {
+      "signal_group": "news",
+      "family_type": "news_bundle",
+      "metric_name": "military_posture_news",
+      "units": "articles",
+      "risk_polarity": "up",
+      "report_bucket": "news",
+      "scoring_weight": 0.8
+    }
+  }
+}

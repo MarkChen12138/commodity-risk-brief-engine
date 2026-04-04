@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "report_input.schema.json",
+  "title": "Public Hormuz Report Input",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "report_input_id",
+    "topic_id",
+    "snapshot_id",
+    "as_of",
+    "summary",
+    "signals",
+    "scenario_inputs",
+    "evidence",
+    "ai_layers",
+    "rendering_hints"
+  ],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "report_input_id": { "type": "string" },
+    "topic_id": { "type": "string" },
+    "snapshot_id": { "type": "string" },
+    "as_of": { "type": "string" },
+    "metric_definitions": {
+      "type": "array",
+      "items": { "type": "object" }
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "headline",
+        "canonical_target",
+        "canonical_target_key",
+        "target_horizon_days",
+        "risk_level",
+        "risk_score",
+        "confidence",
+        "momentum_direction",
+        "coverage_note"
+      ],
+      "properties": {
+        "headline": { "type": "string" },
+        "canonical_target": { "type": "string" },
+        "canonical_target_key": { "type": "string" },
+        "target_horizon_days": { "type": "integer" },
+        "risk_level": { "type": ["string", "null"] },
+        "risk_score": { "type": ["number", "null"] },
+        "confidence": { "type": ["string", "null"] },
+        "momentum_direction": { "type": "string" },
+        "market_prob_direct_hormuz": { "type": ["number", "null"] },
+        "market_prob_direct_hormuz_delta_24h": { "type": ["number", "null"] },
+        "market_prob_composite_risk": { "type": ["number", "null"] },
+        "market_prob_composite_risk_delta_24h": { "type": ["number", "null"] },
+        "market_prob_normal": { "type": ["number", "null"] },
+        "market_prob_delta_24h": { "type": ["number", "null"] },
+        "news_intensity_delta_24h": { "type": ["number", "null"] },
+        "market_timing_gap_hours": { "type": ["number", "null"] },
+        "coverage_note": { "type": "string" }
+      }
+    },
+    "signals": {
+      "type": "object",
+      "required": [
+        "target_definition",
+        "market",
+        "news",
+        "context",
+        "signal_alignment"
+      ],
+      "properties": {
+        "target_definition": { "type": "object" },
+        "market": { "type": "object" },
+        "news": { "type": "object" },
+        "context": { "type": "object" },
+        "signal_alignment": {
+          "type": "object",
+          "required": [
+            "direct_market",
+            "composite_market",
+            "news_spike",
+            "oil_proxy_move",
+            "timing_gap"
+          ]
+        }
+      }
+    },
+    "scenario_inputs": {
+      "type": "object",
+      "required": [
+        "scenario_set",
+        "primary_focus"
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "market_families",
+        "news_queries",
+        "market_contract_rows",
+        "news_headlines",
+        "data_gaps"
+      ]
+    },
+    "ai_layers": {
+      "type": "object",
+      "required": [
+        "raw_info",
+        "signal_detection",
+        "evidence_map"
+      ]
+    },
+    "rendering_hints": { "type": "object" }
+  }
+}

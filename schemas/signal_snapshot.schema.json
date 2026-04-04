@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "signal_snapshot.schema.json",
+  "title": "Public Signal Snapshot",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "snapshot_id",
+    "topic_id",
+    "as_of",
+    "family_signals",
+    "derived_signals"
+  ],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "snapshot_id": { "type": "string" },
+    "topic_id": { "type": "string" },
+    "as_of": { "type": "string" },
+    "family_signals": {
+      "type": "array",
+      "items": { "type": "object" }
+    },
+    "market_signals": {
+      "type": "array",
+      "items": { "type": "object" }
+    },
+    "news_signals": {
+      "type": "array",
+      "items": { "type": "object" }
+    },
+    "derived_signals": {
+      "type": "object",
+      "required": [
+        "market_summary",
+        "news_summary",
+        "context_summary",
+        "overall"
+      ]
+    }
+  }
+}

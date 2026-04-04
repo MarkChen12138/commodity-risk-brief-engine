@@ -1,0 +1,69 @@
+{
+  "schema_version": "context_sources.v1",
+  "topic_id": "hormuz_strait",
+  "generated_at": "2026-03-28T12:00:00Z",
+  "social_discourse": [
+    {
+      "id": "hormuz_discourse",
+      "role": "platform_discourse",
+      "platform": "reddit",
+      "query": "Hormuz Strait",
+      "post_count": 1,
+      "posts": [
+        {
+          "created_at": "2026-03-28T09:00:00Z",
+          "title": "Hormuz discussion"
+        }
+      ],
+      "fetch_error": null
+    }
+  ],
+  "oil_prices": [
+    {
+      "ticker": "CL=F",
+      "label": "wti_front_month",
+      "role": "oil_spot_series",
+      "rows": [
+        {
+          "date": "2026-03-27T00:00:00Z",
+          "open": 70.0,
+          "high": 72.0,
+          "low": 69.5,
+          "close": 71.0,
+          "volume": 1000
+        },
+        {
+          "date": "2026-03-28T00:00:00Z",
+          "open": 71.0,
+          "high": 73.0,
+          "low": 70.5,
+          "close": 72.5,
+          "volume": 1200
+        }
+      ]
+    },
+    {
+      "ticker": "BZ=F",
+      "label": "brent_front_month",
+      "role": "oil_spot_series",
+      "rows": [
+        {
+          "date": "2026-03-27T00:00:00Z",
+          "open": 73.0,
+          "high": 74.0,
+          "low": 72.5,
+          "close": 73.5,
+          "volume": 900
+        },
+        {
+          "date": "2026-03-28T00:00:00Z",
+          "open": 73.5,
+          "high": 75.0,
+          "low": 73.0,
+          "close": 74.8,
+          "volume": 950
+        }
+      ]
+    }
+  ]
+}
